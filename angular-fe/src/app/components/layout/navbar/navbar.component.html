@@ -1,0 +1,20 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-left">
+      <a routerLink="/" class="navbar-brand">TaskManager</a>
+    </div>
+    
+    <div class="navbar-center">
+      <a routerLink="/dashboard" class="navbar-link">Dashboard</a>
+      <a routerLink="/profile" class="navbar-link">Profile</a>
+      <a routerLink="/tasks/new" class="navbar-link">New Task</a>
+    </div>
+    
+    <div class="navbar-right" *ngIf="user">
+      <div class="user-info">
+        <span class="user-name">Welcome, {{ user.name || user.email }}</span>
+        <button (click)="logout()" class="logout-button">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>

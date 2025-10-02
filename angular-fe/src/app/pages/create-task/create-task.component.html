@@ -1,0 +1,16 @@
+<div class="create-task-container">
+  <div class="page-header">
+    <h1>Create New Task</h1>
+    <p>Fill out the form below to create a new task</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-container">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <app-task-form
+    [isLoading]="isLoading"
+    (onSubmit)="onTaskSubmit($event)"
+    (onCancel)="onCancel()"
+  ></app-task-form>
+</div>

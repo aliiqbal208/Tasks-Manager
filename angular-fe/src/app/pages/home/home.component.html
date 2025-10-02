@@ -1,0 +1,36 @@
+<div class="home">
+  <div class="home-container">
+    <div class="home-hero">
+      <h1 class="home-title">
+        Task Management <span class="home-title-highlight">Made Simple</span>
+      </h1>
+      <p class="home-description">
+        Organize your tasks, boost productivity, and achieve your goals with our intuitive task management platform.
+      </p>
+      <div class="home-actions">
+        <button (click)="getStarted()" class="btn btn-primary btn-lg">
+          {{ user ? 'Go to Dashboard' : 'Get Started' }}
+        </button>
+        <a *ngIf="!user" routerLink="/login" class="btn btn-secondary btn-lg">Sign In</a>
+      </div>
+    </div>
+
+    <div class="home-features">
+      <div class="feature-card">
+        <div class="feature-icon">📝</div>
+        <h3 class="feature-title">Easy Task Creation</h3>
+        <p class="feature-description">Create and organize tasks with categories, priorities, and due dates.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3 class="feature-title">Progress Tracking</h3>
+        <p class="feature-description">Monitor your progress with visual indicators and completion statistics.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3 class="feature-title">Secure & Private</h3>
+        <p class="feature-description">Your data is protected with enterprise-grade security and privacy.</p>
+      </div>
+    </div>
+  </div>
+</div>

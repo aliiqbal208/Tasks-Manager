@@ -1,0 +1,140 @@
+<div class="profile-container">
+  <div class="page-header">
+    <h1>Profile Settings</h1>
+    <p>Manage your account information and preferences</p>
+  </div>
+
+  <div class="profile-sections">
+    <!-- Profile Information Section -->
+    <div class="profile-section">
+      <div class="section-header">
+        <h2>Profile Information</h2>
+        <p>Update your personal information</p>
+      </div>
+
+      <form [formGroup]="profileForm" (ngSubmit)="onProfileSubmit()" class="profile-form">
+        <div class="form-group">
+          <label for="email" class="form-label">Email</label>
+          <input
+            type="email"
+            id="email"
+            [value]="user?.email || ''"
+            class="form-input readonly"
+            readonly
+          />
+          <p class="field-note">Email cannot be changed. Contact support if you need to update your email address.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="name" class="form-label">Name *</label>
+          <input
+            type="text"
+            id="name"
+            formControlName="name"
+            class="form-input"
+            [class.error]="name?.invalid && name?.touched"
+            placeholder="Enter your name"
+            [disabled]="isLoading"
+          />
+          <div *ngIf="name?.invalid && name?.touched" class="error-message">
+            <span *ngIf="name?.errors?.['required']">Name is required</span>
+            <span *ngIf="name?.errors?.['minlength']">Name must be at least 2 characters long</span>
+            <span *ngIf="name?.errors?.['maxlength']">Name must be less than 100 characters</span>
+          </div>
+        </div>
+
+        <div *ngIf="profileMessage" class="message" [class.success]="profileMessage.includes('successfully')" [class.error]="!profileMessage.includes('successfully')">
+          {{ profileMessage }}
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="profileForm.invalid || isLoading"
+          >
+            <span *ngIf="isLoading" class="loading-spinner"></span>
+            <span *ngIf="isLoading">Updating...</span>
+            <span *ngIf="!isLoading">Update Profile</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Change Password Section -->
+    <div class="profile-section">
+      <div class="section-header">
+        <h2>Change Password</h2>
+        <p>Update your password to keep your account secure</p>
+      </div>
+
+      <form [formGroup]="passwordForm" (ngSubmit)="onPasswordSubmit()" class="password-form">
+        <div class="form-group">
+          <label for="currentPassword" class="form-label">Current Password *</label>
+          <input
+            type="password"
+            id="currentPassword"
+            formControlName="currentPassword"
+            class="form-input"
+            [class.error]="currentPassword?.invalid && currentPassword?.touched"
+            placeholder="Enter current password"
+            [disabled]="isPasswordLoading"
+          />
+          <div *ngIf="currentPassword?.invalid && currentPassword?.touched" class="error-message">
+            <span *ngIf="currentPassword?.errors?.['required']">Current password is required</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="newPassword" class="form-label">New Password *</label>
+          <input
+            type="password"
+            id="newPassword"
+            formControlName="newPassword"
+            class="form-input"
+            [class.error]="newPassword?.invalid && newPassword?.touched"
+            placeholder="Enter new password"
+            [disabled]="isPasswordLoading"
+          />
+          <div *ngIf="newPassword?.invalid && newPassword?.touched" class="error-message">
+            <span *ngIf="newPassword?.errors?.['required']">New password is required</span>
+            <span *ngIf="newPassword?.errors?.['minlength']">Password must be at least 6 characters long</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword" class="form-label">Confirm New Password *</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            formControlName="confirmPassword"
+            class="form-input"
+            [class.error]="confirmPassword?.invalid && confirmPassword?.touched"
+            placeholder="Confirm new password"
+            [disabled]="isPasswordLoading"
+          />
+          <div *ngIf="confirmPassword?.invalid && confirmPassword?.touched" class="error-message">
+            <span *ngIf="confirmPassword?.errors?.['required']">Please confirm your new password</span>
+            <span *ngIf="confirmPassword?.errors?.['passwordMismatch']">Passwords do not match</span>
+          </div>
+        </div>
+
+        <div *ngIf="passwordMessage" class="message" [class.success]="passwordMessage.includes('successfully')" [class.error]="!passwordMessage.includes('successfully')">
+          {{ passwordMessage }}
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="passwordForm.invalid || isPasswordLoading"
+          >
+            <span *ngIf="isPasswordLoading" class="loading-spinner"></span>
+            <span *ngIf="isPasswordLoading">Changing...</span>
+            <span *ngIf="!isPasswordLoading">Change Password</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

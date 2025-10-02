@@ -1,0 +1,123 @@
+<div class="dashboard">
+  <div class="dashboard-container">
+    <div class="dashboard-header">
+      <div class="dashboard-title-section">
+        <h1>Dashboard</h1>
+        <p class="dashboard-subtitle">Manage your tasks efficiently</p>
+      </div>
+      <button (click)="onNewTask()" class="btn btn-primary">
+        + New Task
+      </button>
+    </div>
+
+    <div class="dashboard-stats" *ngIf="!isLoading">
+      <div class="stat-card">
+        <div class="stat-number">{{ getTotalTasks() }}</div>
+        <div class="stat-label">Total Tasks</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ getCompletedTasks() }}</div>
+        <div class="stat-label">Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ getCompletionPercentage() }}%</div>
+        <div class="stat-label">Progress</div>
+      </div>
+      <div class="stat-card" [class.high-priority]="getStatusCount('IN_PROGRESS') > 5">
+        <div class="stat-number">{{ getStatusCount('IN_PROGRESS') }}</div>
+        <div class="stat-label">In Progress</div>
+      </div>
+    </div>
+
+    <div *ngIf="isLoading" class="loading-container">
+      <div class="loading-spinner"></div>
+      <p>Loading tasks...</p>
+    </div>
+
+    <div *ngIf="errorMessage" class="error-container">
+      <p>{{ errorMessage }}</p>
+      <button (click)="loadTasks()" class="btn btn-secondary">Retry</button>
+    </div>
+
+    <div *ngIf="!isLoading && !errorMessage" class="dashboard-content">
+      <div *ngIf="tasks.length === 0" class="empty-state">
+        <h3>No tasks yet</h3>
+        <p>Get started by creating your first task</p>
+        <button (click)="onNewTask()" class="btn btn-primary">Create Task</button>
+      </div>
+
+      <div *ngIf="tasks.length > 0" class="tasks-grid">
+        <div 
+          *ngFor="let task of tasks" 
+          class="task-card"
+          [class.completed]="task.status === 'DONE'"
+          (click)="onTaskClick(task)"
+        >
+          <div class="task-card-header">
+            <div class="task-title-section">
+              <h4 class="task-title">{{ task.title }}</h4>
+              <div class="task-badges">
+                <span class="task-badge status" [class]="task.status.toLowerCase()">
+                  {{ task.status.replace('_', ' ') }}
+                </span>
+                <span class="task-badge priority" [class]="getPriorityClass(task.priority)">
+                  {{ task.priority }}
+                </span>
+              </div>
+            </div>
+            <div class="task-actions">
+              <button 
+                class="task-action-btn complete-btn"
+                [class.completed]="task.status === 'DONE'"
+                (click)="toggleTaskStatus(task, $event)"
+                [disabled]="isLoading"
+                title="Toggle Complete"
+              >
+                ✓
+              </button>
+              <button 
+                class="task-action-btn edit-btn"
+                (click)="editTask(task, $event)"
+                title="Edit Task"
+              >
+                ✏️
+              </button>
+              <button 
+                class="task-action-btn delete-btn"
+                (click)="deleteTask(task, $event)"
+                [disabled]="isLoading"
+                title="Delete Task"
+              >
+                🗑️
+              </button>
+            </div>
+          </div>
+          
+          <p *ngIf="task.description" class="task-description">{{ task.description }}</p>
+          
+          <div *ngIf="task.progress !== undefined" class="task-progress">
+            <div class="progress-bar">
+              <div 
+                class="progress-fill" 
+                [style.width.%]="task.progress"
+                [style.background-color]="getProgressColor(task.progress)"
+              ></div>
+            </div>
+            <div class="progress-text">{{ task.progress }}% Complete</div>
+          </div>
+          
+          <div *ngIf="task.dueDate" class="task-due-date">
+            <span class="due-date-badge" [class]="getDueDateClass(task.dueDate)">
+              Due: {{ task.dueDate | date:'MMM d, y' }}
+            </span>
+          </div>
+          
+          <div class="task-footer">
+            <span class="task-category">{{ task.category }}</span>
+            <span class="task-date">Created {{ task.createdAt | date:'MMM d' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,152 @@
+<div class="task-form-container">
+  <div class="task-form-card">
+    <h2 class="task-form-title">{{ isEditing ? 'Edit Task' : 'Create New Task' }}</h2>
+    <form [formGroup]="taskForm" (ngSubmit)="onFormSubmit()" class="task-form">
+      <div class="form-group">
+        <label for="title" class="form-label">Title <span class="required">*</span></label>
+        <input
+          type="text"
+          id="title"
+          formControlName="title"
+          class="form-input"
+          [class.error]="title?.invalid && title?.touched"
+          placeholder="Enter task title"
+          [disabled]="isLoading"
+        />
+        <div *ngIf="title?.invalid && title?.touched" class="error-message">
+          <span *ngIf="title?.errors?.['required']">Title is required</span>
+          <span *ngIf="title?.errors?.['minlength']">Title must be at least 1 character</span>
+          <span *ngIf="title?.errors?.['maxlength']">Title must be less than 200 characters</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description" class="form-label">Description</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          class="form-textarea"
+          [class.error]="description?.invalid && description?.touched"
+          placeholder="Enter task description"
+          rows="4"
+          [disabled]="isLoading"
+        ></textarea>
+        <div *ngIf="description?.invalid && description?.touched" class="error-message">
+          <span *ngIf="description?.errors?.['maxlength']">Description must be less than 1000 characters</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="category" class="form-label">Category <span class="required">*</span></label>
+          <select
+            id="category"
+            formControlName="category"
+            class="form-select"
+            [disabled]="isLoading"
+          >
+            <option *ngFor="let cat of categories" [value]="cat.value">
+              {{ cat.label }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="priority" class="form-label">Priority <span class="required">*</span></label>
+          <select
+            id="priority"
+            formControlName="priority"
+            class="form-select"
+            [disabled]="isLoading"
+          >
+            <option *ngFor="let priority of priorities" [value]="priority.value">
+              {{ priority.label }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="status" class="form-label">Status <span class="required">*</span></label>
+          <select
+            id="status"
+            formControlName="status"
+            class="form-select"
+            [disabled]="isLoading"
+          >
+            <option *ngFor="let status of statuses" [value]="status.value">
+              {{ status.label }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dueDate" class="form-label">Due Date</label>
+          <input
+            type="date"
+            id="dueDate"
+            formControlName="dueDate"
+            class="form-input"
+            [disabled]="isLoading"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="progress" class="form-label">Progress (%)</label>
+          <input
+            type="range"
+            id="progress"
+            formControlName="progress"
+            class="form-range"
+            [class.error]="progress?.invalid && progress?.touched"
+            min="0"
+            max="100"
+            step="5"
+            [disabled]="isLoading"
+          />
+          <div class="progress-labels">
+            <span>0%</span>
+            <span>{{ progress?.value || 0 }}%</span>
+            <span>100%</span>
+          </div>
+          <div *ngIf="progress?.invalid && progress?.touched" class="error-message">
+            <span *ngIf="progress?.errors?.['min']">Progress must be at least 0</span>
+            <span *ngIf="progress?.errors?.['max']">Progress must be at most 100</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label class="checkbox-label">
+          <input
+            type="checkbox"
+            formControlName="completed"
+            [disabled]="isLoading"
+          />
+          <span class="checkbox-text">Mark as completed</span>
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          (click)="onCancelClick()"
+          class="btn btn-secondary"
+          [disabled]="isLoading"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="taskForm.invalid || isLoading"
+        >
+          <span *ngIf="isLoading" class="loading-spinner"></span>
+          <span *ngIf="isLoading">{{ isEditing ? 'Updating...' : 'Creating...' }}</span>
+          <span *ngIf="!isLoading">{{ isEditing ? 'Update Task' : 'Create Task' }}</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
