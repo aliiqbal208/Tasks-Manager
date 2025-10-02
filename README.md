@@ -47,7 +47,7 @@ Task Management App is a modern web application designed to help users organize 
 
 ### Frontend Options
 
-#### React Frontend (`react-fe/`)
+#### React Frontend (`react/`)
 - **React** (v19) with hooks and modern patterns
 - **TypeScript** for complete type safety
 - **Vite** as lightning-fast build tool
@@ -60,7 +60,7 @@ Task Management App is a modern web application designed to help users organize 
 - **Context API** for efficient state management
 - **Modern UI Components** with polished styling
 
-#### Angular Frontend (`angular-fe/`)
+#### Angular Frontend (`angular/`)
 - **Angular** (v18) with standalone components
 - **TypeScript** for enterprise-grade type safety
 - **Angular CLI** as comprehensive build tool
@@ -127,11 +127,11 @@ Task Management App is a modern web application designed to help users organize 
 
 Choose your preferred frontend implementation:
 
-##### React Frontend (`react-fe/`)
+##### React Frontend (`react/`)
 
 1. Navigate to React frontend directory:
    ```bash
-   cd react-fe
+   cd react
    ```
 
 2. Install dependencies:
@@ -150,11 +150,11 @@ Choose your preferred frontend implementation:
    npm run dev
    ```
 
-##### Angular Frontend (`angular-fe/`)
+##### Angular Frontend (`angular/`)
 
 1. Navigate to Angular frontend directory:
    ```bash
-   cd angular-fe
+   cd angular
    ```
 
 2. Install dependencies:
@@ -273,7 +273,7 @@ Tasks can be categorized by:
 
 ## Frontend Comparison
 
-### React Frontend (`react-fe/`)
+### React Frontend (`react/`)
 - **✨ Pros**: 
   - Rich ecosystem and community
   - Excellent developer experience with Vite
@@ -283,7 +283,7 @@ Tasks can be categorized by:
   - Beautiful UI with CSS variables theming
 - **🎯 Best for**: Developers familiar with React, rapid prototyping, modern web development
 
-### Angular Frontend (`angular-fe/`)
+### Angular Frontend (`angular/`)
 - **✨ Pros**: 
   - Enterprise-grade framework
   - Built-in dependency injection
@@ -318,13 +318,13 @@ Both frontends provide **identical functionality and user experience** with the 
 - `npm run db:push` - Push database schema changes
 - `npm run db:studio` - Open Prisma Studio
 
-#### React Frontend (`react-fe/`)
+#### React Frontend (`react/`)
 - `npm run dev` - Start development server
 - `npm run build` - Build for production
 - `npm run preview` - Preview production build
 - `npm run lint` - Run ESLint
 
-#### Angular Frontend (`angular-fe/`)
+#### Angular Frontend (`angular/`)
 - `npm run start` - Start development server
 - `npm run build` - Build for production
 - `npm run start:open` - Start development server and open browser
@@ -342,12 +342,12 @@ To run both frontends simultaneously:
 
 2. **Terminal 2 - React Frontend:**
    ```bash
-   cd react-fe && npm run dev
+   cd react && npm run dev
    ```
 
 3. **Terminal 3 - Angular Frontend:**
    ```bash
-   cd angular-fe && npm run start
+   cd angular && npm run start
    ```
 
 Access the applications:

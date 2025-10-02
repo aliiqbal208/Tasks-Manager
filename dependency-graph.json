@@ -1,0 +1,448 @@
+{
+  "graph": {
+    "nodes": {
+      "angular-fe": {
+        "name": "angular-fe",
+        "type": "app",
+        "data": {
+          "root": "apps/angular-fe",
+          "name": "angular-fe",
+          "tags": [
+            "npm:private"
+          ],
+          "metadata": {
+            "targetGroups": {
+              "NPM Scripts": [
+                "ng",
+                "start",
+                "build",
+                "watch",
+                "test",
+                "start:open"
+              ]
+            },
+            "js": {
+              "packageName": "angular-fe",
+              "packageVersion": "0.0.0",
+              "isInPackageManagerWorkspaces": true
+            }
+          },
+          "targets": {
+            "ng": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "ng"
+              },
+              "metadata": {
+                "scriptContent": "ng",
+                "runCommand": "npm run ng"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "start": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "start"
+              },
+              "metadata": {
+                "scriptContent": "ng serve --port 4200 --proxy-config proxy.conf.json",
+                "runCommand": "npm run start"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "build": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "build"
+              },
+              "metadata": {
+                "scriptContent": "ng build",
+                "runCommand": "npm run build"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "watch": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "watch"
+              },
+              "metadata": {
+                "scriptContent": "ng build --watch --configuration development",
+                "runCommand": "npm run watch"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "test": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "test"
+              },
+              "metadata": {
+                "scriptContent": "ng test",
+                "runCommand": "npm run test"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "start:open": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "start:open"
+              },
+              "metadata": {
+                "scriptContent": "ng serve --port 4200 --open --proxy-config proxy.conf.json",
+                "runCommand": "npm run start:open"
+              },
+              "configurations": {},
+              "parallelism": true
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "frontend": {
+        "name": "frontend",
+        "type": "app",
+        "data": {
+          "root": "apps/react",
+          "name": "frontend",
+          "tags": [
+            "npm:private"
+          ],
+          "metadata": {
+            "targetGroups": {
+              "NPM Scripts": [
+                "dev",
+                "build",
+                "lint",
+                "preview"
+              ]
+            },
+            "js": {
+              "packageName": "frontend",
+              "packageVersion": "0.0.0",
+              "isInPackageManagerWorkspaces": true
+            }
+          },
+          "targets": {
+            "dev": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "dev"
+              },
+              "metadata": {
+                "scriptContent": "vite",
+                "runCommand": "npm run dev"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "build": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "build"
+              },
+              "metadata": {
+                "scriptContent": "tsc -b && vite build",
+                "runCommand": "npm run build"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "lint": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "lint"
+              },
+              "metadata": {
+                "scriptContent": "eslint .",
+                "runCommand": "npm run lint"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "preview": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "preview"
+              },
+              "metadata": {
+                "scriptContent": "vite preview",
+                "runCommand": "npm run preview"
+              },
+              "configurations": {},
+              "parallelism": true
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "task-management-backend": {
+        "name": "task-management-backend",
+        "type": "lib",
+        "data": {
+          "root": "apps/backend",
+          "name": "task-management-backend",
+          "tags": [
+            "npm:public"
+          ],
+          "metadata": {
+            "targetGroups": {
+              "NPM Scripts": [
+                "dev",
+                "build",
+                "postbuild",
+                "start",
+                "lint",
+                "lint:fix",
+                "format",
+                "format:check",
+                "type-check",
+                "validate",
+                "prepare",
+                "db:setup",
+                "db:generate",
+                "db:migrate",
+                "db:deploy",
+                "db:push",
+                "db:studio"
+              ]
+            },
+            "description": "",
+            "js": {
+              "packageName": "task-management-backend",
+              "packageVersion": "1.0.0",
+              "packageMain": "server.js",
+              "isInPackageManagerWorkspaces": true
+            }
+          },
+          "targets": {
+            "dev": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "dev"
+              },
+              "metadata": {
+                "scriptContent": "nodemon",
+                "runCommand": "npm run dev"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "build": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "build"
+              },
+              "metadata": {
+                "scriptContent": "tsc",
+                "runCommand": "npm run build"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "postbuild": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "postbuild"
+              },
+              "metadata": {
+                "scriptContent": "prisma generate",
+                "runCommand": "npm run postbuild"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "start": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "start"
+              },
+              "metadata": {
+                "scriptContent": "node dist/server.js",
+                "runCommand": "npm run start"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "lint": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "lint"
+              },
+              "metadata": {
+                "scriptContent": "eslint .",
+                "runCommand": "npm run lint"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "lint:fix": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "lint:fix"
+              },
+              "metadata": {
+                "scriptContent": "eslint . --fix",
+                "runCommand": "npm run lint:fix"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "format": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "format"
+              },
+              "metadata": {
+                "scriptContent": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,md}\"",
+                "runCommand": "npm run format"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "format:check": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "format:check"
+              },
+              "metadata": {
+                "scriptContent": "prettier --check \"src/**/*.{js,jsx,ts,tsx,json,md}\"",
+                "runCommand": "npm run format:check"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "type-check": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "type-check"
+              },
+              "metadata": {
+                "scriptContent": "tsc --noEmit",
+                "runCommand": "npm run type-check"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "validate": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "validate"
+              },
+              "metadata": {
+                "scriptContent": "npm run type-check && npm run lint && npm run format:check",
+                "runCommand": "npm run validate"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "prepare": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "prepare"
+              },
+              "metadata": {
+                "scriptContent": "husky",
+                "runCommand": "npm run prepare"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "db:setup": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "db:setup"
+              },
+              "metadata": {
+                "scriptContent": "ts-node src/scripts/setupDb.ts",
+                "runCommand": "npm run db:setup"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "db:generate": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "db:generate"
+              },
+              "metadata": {
+                "scriptContent": "prisma generate",
+                "runCommand": "npm run db:generate"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "db:migrate": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "db:migrate"
+              },
+              "metadata": {
+                "scriptContent": "prisma migrate dev",
+                "runCommand": "npm run db:migrate"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "db:deploy": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "db:deploy"
+              },
+              "metadata": {
+                "scriptContent": "prisma migrate deploy",
+                "runCommand": "npm run db:deploy"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "db:push": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "db:push"
+              },
+              "metadata": {
+                "scriptContent": "prisma db push",
+                "runCommand": "npm run db:push"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "db:studio": {
+              "executor": "nx:run-script",
+              "options": {
+                "script": "db:studio"
+              },
+              "metadata": {
+                "scriptContent": "prisma studio",
+                "runCommand": "npm run db:studio"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "nx-release-publish": {
+              "executor": "@nx/js:release-publish",
+              "dependsOn": [
+                "^nx-release-publish"
+              ],
+              "options": {},
+              "configurations": {},
+              "parallelism": true
+            }
+          },
+          "implicitDependencies": []
+        }
+      }
+    },
+    "dependencies": {
+      "angular-fe": [],
+      "frontend": [],
+      "task-management-backend": []
+    }
+  }
+}
